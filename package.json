@@ -28,14 +28,14 @@
     "start": "node dist/index.js"
   },
   "devDependencies": {
-    "@types/node": "^25.6.2",
-    "typescript": "^6.0.3"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "@fluxerjs/core": "^3.1.0",
-    "@keyv/sqlite": "^4.0.8",
-    "dotenv": "^18.0.1",
-    "keyv": "^5.6.0",
+    "@fluxerjs/core": "^3.5.0",
+    "@keyv/sqlite": "^6.2.0",
+    "dotenv": "^18.0.10",
+    "keyv": "^6.2.0",
     "osu-api-v2-js": "^3.0.5",
     "rosu-pp-js": "^4.0.1"
   }
