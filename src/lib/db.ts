@@ -1,6 +1,17 @@
 import KeyvSqlite from '@keyv/sqlite';
 import Keyv from 'keyv';
 
+function createNamespace<T>(namespace: string) {
+    return new Keyv<T>({
+        store: new KeyvSqlite({
+            uri: 'sqlite://database.sqlite',
+            wal: true,
+            busyTimeout: 10_000,
+        }),
+        namespace,
+    });
+}
+
 export interface UserConfig {
     osuId?: number;
 }
@@ -9,15 +20,8 @@ export interface GuildConfig {
     prefix?: string;
 }
 
-const users = new Keyv<UserConfig>({
-  store: new KeyvSqlite('sqlite://database.sqlite'),
-  namespace: 'users',
-});
-
-const guilds = new Keyv<GuildConfig>({
-  store: new KeyvSqlite('sqlite://database.sqlite'),
-  namespace: 'guilds',
-});
+const users = createNamespace<UserConfig>('users');
+const guilds = createNamespace<GuildConfig>('guilds');
 
 export async function getPrefix(guildId: string) {
     const config = await guilds.get(guildId);
