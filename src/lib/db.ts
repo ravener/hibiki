@@ -9,10 +9,15 @@ export interface GuildConfig {
     prefix?: string;
 }
 
-const store = new KeyvSqlite('sqlite://database.sqlite');
+const users = new Keyv<UserConfig>({
+  store: new KeyvSqlite('sqlite://database.sqlite'),
+  namespace: 'users',
+});
 
-const users = new Keyv<UserConfig>({ store, namespace: 'users' });
-const guilds = new Keyv<GuildConfig>({ store, namespace: 'guilds' });
+const guilds = new Keyv<GuildConfig>({
+  store: new KeyvSqlite('sqlite://database.sqlite'),
+  namespace: 'guilds',
+});
 
 export async function getPrefix(guildId: string) {
     const config = await guilds.get(guildId);
